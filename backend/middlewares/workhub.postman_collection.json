@@ -1,0 +1,118 @@
+{
+  "info": {
+    "_postman_id": "workhub-backend-collection",
+    "name": "WorkHub Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"freelancer\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","register"] }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","login"] }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": { "raw": "http://localhost:5000/api/auth/me", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Freelancers",
+      "item": [
+        {
+          "name": "Create Profile",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Fullstack Developer\",\n  \"skills\": [\"React\",\"Node.js\"],\n  \"hourlyRate\": 30\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/freelancers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","freelancers"] }
+          }
+        },
+        {
+          "name": "Get All Freelancers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/api/freelancers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","freelancers"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Build Portfolio Website\",\n  \"description\": \"Portfolio website for client\",\n  \"budget\": 500\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","projects"] }
+          }
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/api/projects", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","projects"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Proposals",
+      "item": [
+        {
+          "name": "Create Proposal",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project\": \"{{projectId}}\",\n  \"coverLetter\": \"I can do this project\",\n  \"bidAmount\": 300\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/proposals", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","proposals"] }
+          }
+        },
+        {
+          "name": "Get Proposals by Project",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/api/proposals/project/{{projectId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","proposals","project","{{projectId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}
